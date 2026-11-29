@@ -46,7 +46,8 @@ test('opens the JWST study, keeps evidence accessible and translates the case st
   await expect(page.locator('.detail-proof')).toContainText('118/120')
   await expect(page.locator('.detail-proof')).toContainText('neither a processing bias nor agreement')
   await expect(page.locator('.detail-access-note')).toContainText('Source code and notebooks are private')
-  await expect(page.locator('a[href*="github.com/Naynan369/jwst_image_analysis"]')).toHaveCount(0)
+  await expect(page.getByRole('link', { name: 'View code', exact: true })).toHaveAttribute('href', 'https://github.com/Naynan369/jwst_image_analysis')
+  await expect(page.getByRole('link', { name: 'View code', exact: true })).toHaveAttribute('target', '_blank')
   await expect(page.getByRole('link', { name: 'View results chart' })).toHaveAttribute('href', '/assets/projects/jwst-recovery-comparison.png')
   await expect(page.getByRole('link', { name: 'Results table (CSV)' })).toHaveAttribute('href', '/assets/projects/jwst-recovery-counts.csv')
   await expect(page.locator('.detail-gallery img')).toHaveCount(1)
@@ -57,6 +58,7 @@ test('opens the JWST study, keeps evidence accessible and translates the case st
 
   await page.goto('/it/jwst-analysis')
   await expect(page.locator('.detail-lead')).toContainText('IT A 120-trial study')
+  await expect(page.getByRole('link', { name: 'IT View code', exact: true })).toHaveAttribute('href', 'https://github.com/Naynan369/jwst_image_analysis')
   await expect(page.getByRole('link', { name: 'IT View results chart' })).toHaveAttribute('href', '/assets/projects/jwst-recovery-comparison.png')
   await expect(page.locator('.detail-proof')).toContainText('118/120')
   await expect(page.locator('html')).toHaveAttribute('lang', 'it-x-mtfrom-en')
