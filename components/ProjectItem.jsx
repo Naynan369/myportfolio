@@ -27,6 +27,7 @@ export default function ProjectItem({ project, compact = false }) {
             <Image src={project.image} alt={project.imageAlt} fill style={{ objectFit: project.imageFit || 'cover' }} sizes='(max-width: 700px) 90vw, 48vw' quality={85} />
           </div>
         </div>
+        {project.imageCredit && <a className='project-image-credit' href={project.imageCredit.href} target='_blank' rel='noopener noreferrer'>{project.imageCredit.text}</a>}
       </div>
     </article>
   )
