@@ -57,7 +57,7 @@ test('opens the JWST study, keeps evidence accessible and translates the case st
   expect((await results.text()).trim().split('\n')).toHaveLength(7)
 
   await page.goto('/it/jwst-analysis')
-  await expect(page.locator('.detail-lead')).toContainText('IT A 120-trial study')
+  await expect(page.locator('.detail-lead')).toContainText('IT A study with 120 trials')
   await expect(page.getByRole('link', { name: 'IT View code', exact: true })).toHaveAttribute('href', 'https://github.com/Naynan369/jwst_image_analysis')
   await expect(page.getByRole('link', { name: 'IT View results chart' })).toHaveAttribute('href', '/assets/projects/jwst-recovery-comparison.png')
   await expect(page.locator('.detail-proof')).toContainText('118/120')
