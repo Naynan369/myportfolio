@@ -1,6 +1,6 @@
 # Samuel Z. Tadesse portfolio
 
-A bilingual portfolio built with Next.js 16 and React 19. It includes seven project case studies and a résumé with a PDF download.
+A bilingual portfolio built with Next.js 16 and React 19. It includes eight project case studies and a résumé with a PDF download.
 
 ## Run locally
 
@@ -30,6 +30,12 @@ npm run test:e2e
 
 The browser suite starts its own local server on port 3101. Install browser system dependencies if Playwright requests them on your machine.
 
+## Deployment
+
+The portfolio is hosted on [Vercel](https://myportfolio-7g53.vercel.app). Pull requests get preview deployments; merging into `main` updates the live site after a successful Vercel build.
+
+GitHub Actions checks the code and browser behavior. Vercel handles deployment using the Next.js preset and `npm run build`. Add the optional Google Translate API key in Vercel's environment settings, as described below.
+
 ## Structure
 
 - `pages/` contains the homepage, résumé, and project routes.
@@ -44,6 +50,8 @@ Project details can be updated in `lib/projects.js`. The site links to Samuel’
 The downloadable CV is served from `public/Samuel_Tadesse_CV.pdf`. After deployment, check that the public download matches that file.
 
 The E-commerce Analytics case study includes static charts from the cleaned exports produced by [the analysis notebook](https://github.com/Naynan369/Ecommerce/blob/main/E-commerce.ipynb). The monthly net revenue is the sum of quantity multiplied by unit price, including cancellations. The product ranking uses the same calculation and excludes postage. December 2011 is a partial month. The source dataset is [Online Retail II](https://archive.ics.uci.edu/dataset/502/online+retail+ii) by Daqing Chen (UCI Machine Learning Repository, CC BY 4.0).
+
+The JWST Galaxy Recovery case study uses the project's own SMACS 0723 rendering and the verified 120-trial pilot chart and results table. Both images and the CSV are copied unchanged from the analysis outputs. Matching detected/not-detected outcomes do not establish five-point agreement; the page states the pilot's uncertainty and model limitations. NASA/ESA/CSA observations come from MAST at STScI. The source repository is private, so visitors receive public result assets and a walkthrough contact instead of an inaccessible code link.
 
 The site offers English and Italian routes. Use the EN/IT switch in the header to change language while staying on the current page. English is the default route, and Italian pages use the `/it` prefix. The downloadable CV is currently in English. The site also offers light and dark modes and remembers a manual theme selection in local storage. The hero includes animated tool labels positioned along Three.js curves. It pauses when out of view and honors reduced-motion preferences.
 
