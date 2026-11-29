@@ -30,6 +30,12 @@ npm run test:e2e
 
 The browser suite starts its own local server on port 3101. Install browser system dependencies if Playwright requests them on your machine.
 
+## Deployment
+
+The portfolio is hosted on [Vercel](https://myportfolio-7g53.vercel.app). Pull requests get preview deployments; merging into `main` updates the live site after a successful Vercel build.
+
+GitHub Actions checks the code and browser behavior. Vercel handles deployment using the Next.js preset and `npm run build`. Add the optional Google Translate API key in Vercel's environment settings, as described below.
+
 ## Structure
 
 - `pages/` contains the homepage, résumé, and project routes.
