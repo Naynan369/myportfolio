@@ -50,7 +50,7 @@ export default function ProjectDetail({ project: sourceProject }) {
         </aside></div>
         <figure className='detail-preview'>
           <div className='detail-image'><Image src={project.image} alt={project.imageAlt} fill style={{ objectFit: 'contain' }} sizes='(max-width: 700px) 94vw, min(92vw, 1216px)' /></div>
-          {project.imageCaption && <figcaption className='detail-image-caption'>{project.imageCaption}</figcaption>}
+          {(project.imageCaption || project.imageCredit) && <figcaption className='detail-image-caption'>{project.imageCaption}{project.imageCredit && <a className='detail-image-credit' href={project.imageCredit.href} target='_blank' rel='noopener noreferrer'>{project.imageCredit.text}</a>}</figcaption>}
         </figure>
         {project.gallery?.length > 0 && <div className='detail-gallery' role='group' aria-label={t.screens}>
           {project.gallery.map(item => <figure key={item.image}>
