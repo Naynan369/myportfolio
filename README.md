@@ -1,6 +1,6 @@
 # Samuel Z. Tadesse portfolio
 
-A portfolio for software development and data analysis, built with Next.js and React. Includes eight project case studies, English and Italian pages, and a résumé with a PDF download.
+A portfolio for software development and data analysis, built with Next.js and React. Includes nine project case studies, English and Italian pages, and a résumé with a PDF download.
 
 [View the portfolio](https://myportfolio-7g53.vercel.app)
 
@@ -56,3 +56,5 @@ The site supports light and dark themes, respects reduced motion preferences, an
 - **Retail analysis:** charts come from the cleaned exports in the [analysis notebook](https://github.com/Naynan369/Ecommerce/blob/main/E-commerce.ipynb). The source is [Online Retail II](https://archive.ics.uci.edu/dataset/502/online+retail+ii), Daqing Chen, UCI, CC BY 4.0. Revenue includes cancellations; the product ranking excludes postage. December 2011 is a partial month.
 - **Background photos:** [Fili Santillán](https://unsplash.com/photos/a-computer-screen-with-a-bunch-of-code-on-it-1HCb2gPk3ik) and [Stephen Dawson](https://unsplash.com/photos/turned-on-monitoring-screen-qwtCeJ5cLYs), via Unsplash.
 - **Font:** Space Grotesk, under the included [SIL Open Font License](public/assets/fonts/OFL-LICENSE.txt).
+
+Pantry is a local grocery replacement prototype with requirement checks, explained alternatives and saved shopper choices. Its case study includes local screenshots and a walkthrough request link. The resume and downloadable CV include Pantry alongside JWST Galaxy Recovery, E-commerce Analytics, Evently and Habesha Brokers.

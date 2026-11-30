@@ -6,10 +6,12 @@ import { featuredProjectSlugs } from '../lib/projects'
 import { useProjects } from '../lib/TranslationContext'
 import { useMessages } from '../lib/i18n'
 
+const resumeProjectSlugs = [...featuredProjectSlugs, 'food-delivery']
+
 export default function Resume() {
   const t = useMessages().resume
   const projects = useProjects()
-  const featuredProjects = featuredProjectSlugs.map(slug => projects.find(project => project.slug === slug))
+  const resumeProjects = resumeProjectSlugs.map(slug => projects.find(project => project.slug === slug))
 
   return <>
     <Seo title={t.title} description={t.description} path='/resume' />
@@ -46,7 +48,7 @@ export default function Resume() {
               <p className='eyebrow'>{t.projectsLabel}</p>
               <h2>{t.projects}</h2>
               <div className='resume-projects'>
-                {featuredProjects.map(project => <div key={project.slug}><Link href={project.route}>{project.title}</Link><p>{project.summary}</p></div>)}
+                {resumeProjects.map(project => <div key={project.slug}><Link href={project.route}>{project.title}</Link><p>{project.summary}</p></div>)}
               </div>
               <Link href='/#projects' className='text-link'>{t.all}</Link>
             </section>
