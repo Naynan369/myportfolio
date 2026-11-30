@@ -182,6 +182,8 @@ html[data-theme='light'] .about-photo-wrap{box-shadow:0 30px 70px rgba(18,18,22,
 .project-device-bar span{margin-left:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:9px;font-weight:600;letter-spacing:.04em}
 .project-screen{position:absolute;inset:31px 0 0;display:block;overflow:hidden;background:#e5e8e9}
 .project-screen img{transition:transform .45s ease}
+.project-card--jwst-analysis{--project-bg:#142333;--project-glow:rgba(122,157,198,.24)}
+.project-card--jwst-analysis .project-screen{background:#fff}
 .project-card--ecommerce{--project-bg:#35433e;--project-glow:rgba(189,154,91,.24)}
 .project-card--habesha-brokers{--project-bg:#46352d;--project-glow:rgba(221,174,99,.24)}
 .project-card--evently{--project-bg:#542a30;--project-glow:rgba(210,122,79,.24)}

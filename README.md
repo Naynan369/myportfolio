@@ -1,6 +1,6 @@
 # Samuel Z. Tadesse portfolio
 
-A bilingual portfolio built with Next.js 16 and React 19. It includes eight project case studies and a résumé with a PDF download.
+A bilingual portfolio built with Next.js 16 and React 19. It includes nine project case studies and a résumé with a PDF download.
 
 ## Run locally
 
@@ -59,3 +59,5 @@ The background photographs are real images from Unsplash, stored locally in `pub
 - Analytics dashboard photograph: [Stephen Dawson](https://unsplash.com/photos/turned-on-monitoring-screen-qwtCeJ5cLYs).
 
 Search metadata uses the public origin in `lib/site.js`. Update it when moving the site to another domain. The site exposes a sitemap at `/sitemap.xml` with all English and Italian pages and a crawler policy at `/robots.txt`.
+
+The JWST Galaxy Recovery cover is the analysis project’s `outputs/paired_recovery/paired-dev-v7/paired_example.png`, showing a development example of galaxy insertion. The recovery chart and CSV come from the completed pilot of 120 trials. The results do not establish agreement within five percentage points. Observations are from NASA, ESA and CSA through MAST at STScI. The code repository requires access.
