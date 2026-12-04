@@ -278,7 +278,8 @@ html[data-theme='light'] .about-photo-wrap{box-shadow:0 30px 70px rgba(18,18,22,
 .resume-header h1 em{color:#e7b66d}
 .resume-header-aside{align-self:end}
 .resume-header-aside p{font-size:18px;line-height:1.7;color:#e3d2be;margin:0 0 24px}
-.resume-header-aside .button{width:max-content}
+.resume-downloads{display:flex;flex-wrap:wrap;gap:12px}
+.resume-header-aside .button{width:fit-content;max-width:100%;text-align:center}
 .resume-layout{display:grid;grid-template-columns:1.45fr .55fr;gap:15%;padding-top:66px}
 .resume-main section+section{border-top:1px solid var(--line);padding-top:45px;margin-top:50px}
 .resume-main p:not(.eyebrow),.resume-layout aside p:not(.eyebrow){color:var(--muted);line-height:1.75;font-size:15px}
@@ -291,7 +292,7 @@ html[data-theme='light'] .about-photo-wrap{box-shadow:0 30px 70px rgba(18,18,22,
 .resume-education h3{font-size:22px;font-weight:500;letter-spacing:-.04em;margin:0}
 .resume-education-head span{font-size:12px;color:var(--muted);white-space:nowrap}
 .resume-education p{margin:8px 0 0}
-.resume-projects+.text-link{margin-top:24px}
+.resume-main>.text-link{margin-top:24px}
 .resume-layout aside{border-top:1px solid var(--line);padding-top:20px}
 .resume-skills{margin-top:30px}
 .resume-skills h3{font-size:23px;font-weight:500;margin:0 0 8px}

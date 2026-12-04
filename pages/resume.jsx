@@ -1,17 +1,26 @@
 import { getTranslationPageProps } from '../lib/googleTranslate'
 import Seo from '../components/Seo'
 import Link from 'next/link'
+import { useRouter } from 'next/router'
 import Contact from '../components/Contact'
-import { featuredProjectSlugs } from '../lib/projects'
 import { useProjects } from '../lib/TranslationContext'
 import { useMessages } from '../lib/i18n'
 
-const resumeProjectSlugs = [...featuredProjectSlugs, 'food-delivery']
+const frontendProjectSlugs = ['evently', 'food-delivery', 'habesha-brokers']
+const dataProjectSlugs = ['ecommerce', 'jwst-analysis']
 
 export default function Resume() {
   const t = useMessages().resume
+  const { locale } = useRouter()
   const projects = useProjects()
-  const resumeProjects = resumeProjectSlugs.map(slug => projects.find(project => project.slug === slug))
+  const downloads = [
+    { locale: 'en', href: '/Samuel_Tadesse_CV.pdf', label: t.download },
+    { locale: 'it', href: '/Samuel_Tadesse_CV_IT.pdf', label: t.downloadItalian },
+  ].sort((a, b) => Number(b.locale === locale) - Number(a.locale === locale))
+  const projectGroups = [
+    { slugs: frontendProjectSlugs, label: t.frontendProjectsLabel, heading: t.frontendProjects },
+    { slugs: dataProjectSlugs, label: t.dataProjectsLabel, heading: t.dataProjects },
+  ]
 
   return <>
     <Seo title={t.title} description={t.description} path='/resume' />
@@ -25,7 +34,9 @@ export default function Resume() {
           </div>
           <div className='resume-header-aside'>
             <p>{t.intro}</p>
-            <a className='button button-light' href='/Samuel_Tadesse_CV.pdf' hrefLang='en' download>{t.download}</a>
+            <div className='resume-downloads'>
+              {downloads.map((item, index) => <a key={item.locale} className={`button ${index === 0 ? 'button-light' : 'button-outline-light'}`} href={item.href} hrefLang={item.locale} download>{item.label}</a>)}
+            </div>
           </div>
         </div>
         <div className='resume-layout'>
@@ -44,14 +55,17 @@ export default function Resume() {
                 <div><div className='resume-education-head'><h3>{t.act}</h3><span>2022 – 2023</span></div><p>{t.actDegree}</p><p>{t.actCourses}</p></div>
               </div>
             </section>
-            <section>
-              <p className='eyebrow'>{t.projectsLabel}</p>
-              <h2>{t.projects}</h2>
+            {projectGroups.map(group => <section key={group.heading}>
+              <p className='eyebrow'>{group.label}</p>
+              <h2>{group.heading}</h2>
               <div className='resume-projects'>
-                {resumeProjects.map(project => <div key={project.slug}><Link href={project.route}>{project.title}</Link><p>{project.summary}</p></div>)}
+                {group.slugs.map(slug => {
+                  const project = projects.find(item => item.slug === slug)
+                  return <div key={slug}><Link href={project.route}>{project.title}</Link><p>{t.projectDescriptions[slug]}</p></div>
+                })}
               </div>
-              <Link href='/#projects' className='text-link'>{t.all}</Link>
-            </section>
+            </section>)}
+            <Link href='/#projects' className='text-link'>{t.all}</Link>
           </div>
           <aside>
             <p className='eyebrow'>{t.capabilities}</p>
