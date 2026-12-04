@@ -34,6 +34,7 @@ GitHub Actions runs these checks for pushes and pull requests to `main`. Browser
 - Layout and styling: `components/`, `pages/` and `styles/globals.css`.
 - Portrait and screenshots: `public/assets/`.
 - Downloadable English CV: `public/Samuel_Tadesse_CV.pdf`.
+- Downloadable Italian CV: `public/Samuel_Tadesse_CV_IT.pdf`. The résumé page offers both languages; the homepage download follows the selected site language.
 - Public domain and sitemap paths: `lib/site.js`.
 
 Keep pull request descriptions focused on the change and the checks performed. A short template is included in `.github/pull_request_template.md`.
