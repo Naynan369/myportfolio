@@ -36,3 +36,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Independent analysis repository cloned alongside this portfolio
+/Ecommerce/

@@ -54,7 +54,7 @@ The site supports light and dark themes, respects reduced motion preferences, an
 ## Data and image credits
 
 - **JWST Galaxy Recovery:** the cover is the analysis project’s `outputs/paired_recovery/paired-dev-v7/paired_example.png`, showing a development example of galaxy insertion. The recovery chart and CSV come from the completed pilot of 120 trials. The results do not establish agreement within five percentage points. Observations are from NASA, ESA and CSA through MAST at STScI. The code repository requires access.
-- **Retail analysis:** charts come from the cleaned exports in the [analysis notebook](https://github.com/Naynan369/Ecommerce/blob/main/E-commerce.ipynb). The source is [Online Retail II](https://archive.ics.uci.edu/dataset/502/online+retail+ii), Daqing Chen, UCI, CC BY 4.0. Revenue includes cancellations; the product ranking excludes postage. December 2011 is a partial month.
+- **Retail analysis:** The English and Italian figures show all five baseline RFM segments, net revenue by verified product code, and monthly net revenue through 9 December 2011. Both figures and the downloadable segment transition matrix come from the same notebook run. The data are Daqing Chen’s Online Retail II, UCI, CC BY 4.0. [Analysis repository](https://github.com/Naynan369/Ecommerce) · [Source data](https://archive.ics.uci.edu/dataset/502/online+retail+ii).
 - **Background photos:** [Fili Santillán](https://unsplash.com/photos/a-computer-screen-with-a-bunch-of-code-on-it-1HCb2gPk3ik) and [Stephen Dawson](https://unsplash.com/photos/turned-on-monitoring-screen-qwtCeJ5cLYs), via Unsplash.
 - **Font:** Space Grotesk, under the included [SIL Open Font License](public/assets/fonts/OFL-LICENSE.txt).
 
