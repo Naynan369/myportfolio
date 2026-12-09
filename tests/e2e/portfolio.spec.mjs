@@ -82,3 +82,30 @@ test('opens the JWST study, keeps evidence accessible and translates the case st
   await page.goto('/resume')
   await expect(page.locator('.resume-projects').getByRole('link', { name: 'JWST Galaxy Recovery' })).toHaveAttribute('href', '/jwst-analysis')
 })
+
+test('offers both role-specific CVs on each homepage and both languages on the résumé', async ({ page }) => {
+  for (const [prefix, suffix] of [['', ''], ['/it', '_IT']]) {
+    await page.goto(prefix || '/')
+    const homeDownloads = page.locator('.hero-actions a[download]')
+    await expect(homeDownloads).toHaveCount(2)
+    for (const role of ['Frontend_Developer', 'Data_Analyst']) {
+      const currentPdf = `/Samuel_Tadesse_${role}_CV${suffix}.pdf`
+      await expect(page.locator(`.hero-actions a[download][href="${currentPdf}"]`)).toHaveCount(1)
+    }
+    await page.goto(`${prefix}/resume`)
+    const groups = page.locator('.resume-download-group')
+    await expect(groups).toHaveCount(2)
+    for (const [index, role] of ['Frontend_Developer', 'Data_Analyst'].entries()) {
+      const links = groups.nth(index).locator('a[download]')
+      await expect(links).toHaveCount(2)
+      await expect(links.first()).toHaveAttribute('hreflang', prefix ? 'it' : 'en')
+      for (const [language, ending] of [['en', ''], ['it', '_IT']]) {
+        const path = `/Samuel_Tadesse_${role}_CV${ending}.pdf`
+        await expect(groups.nth(index).locator(`a[hreflang="${language}"]`)).toHaveAttribute('href', path)
+        const pdf = await page.request.get(path)
+        expect(pdf.ok()).toBeTruthy()
+        expect((await pdf.body()).subarray(0, 5).toString()).toBe('%PDF-')
+      }
+    }
+  }
+})

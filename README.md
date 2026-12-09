@@ -1,6 +1,6 @@
 # Samuel Z. Tadesse portfolio
 
-A portfolio for software development and data analysis, built with Next.js and React. Includes nine project case studies, English and Italian pages, and a résumé with a PDF download.
+A portfolio for software development and data analysis, built with Next.js and React. Includes nine project case studies, English and Italian pages, and separate frontend developer and data analyst CVs.
 
 [View the portfolio](https://myportfolio-7g53.vercel.app)
 
@@ -33,8 +33,7 @@ GitHub Actions runs these checks for pushes and pull requests to `main`. Browser
 - English and Italian text: `lib/i18n.js` and `lib/projectTranslations.js`.
 - Layout and styling: `components/`, `pages/` and `styles/globals.css`.
 - Portrait and screenshots: `public/assets/`.
-- Downloadable English CV: `public/Samuel_Tadesse_CV.pdf`.
-- Downloadable Italian CV: `public/Samuel_Tadesse_CV_IT.pdf`. The résumé page offers both languages; the homepage download follows the selected site language.
+- Role-specific PDF downloads are in `public/` and mapped in `lib/resumeFiles.js`. The homepage offers both roles in the current language. The résumé page offers English and Italian PDFs for each role.
 - Public domain and sitemap paths: `lib/site.js`.
 
 Keep pull request descriptions focused on the change and the checks performed. A short template is included in `.github/pull_request_template.md`.
@@ -54,8 +53,8 @@ The site supports light and dark themes, respects reduced motion preferences, an
 ## Data and image credits
 
 - **JWST Galaxy Recovery:** the cover is the analysis project’s `outputs/paired_recovery/paired-dev-v7/paired_example.png`, showing a development example of galaxy insertion. The recovery chart and CSV come from the completed pilot of 120 trials. The results do not establish agreement within five percentage points. Observations are from NASA, ESA and CSA through MAST at STScI. The code repository requires access.
-- **Retail analysis:** charts come from the cleaned exports in the [analysis notebook](https://github.com/Naynan369/Ecommerce/blob/main/E-commerce.ipynb). The source is [Online Retail II](https://archive.ics.uci.edu/dataset/502/online+retail+ii), Daqing Chen, UCI, CC BY 4.0. Revenue includes cancellations; the product ranking excludes postage. December 2011 is a partial month.
+- **Retail analysis:** The English and Italian figures show all five baseline RFM segments, net revenue by verified product code, and monthly net revenue through 9 December 2011. Both figures and the downloadable segment transition matrix come from the same notebook run. The data are Daqing Chen’s Online Retail II, UCI, CC BY 4.0. [Analysis repository](https://github.com/Naynan369/Ecommerce) · [Source data](https://archive.ics.uci.edu/dataset/502/online+retail+ii).
 - **Background photos:** [Fili Santillán](https://unsplash.com/photos/a-computer-screen-with-a-bunch-of-code-on-it-1HCb2gPk3ik) and [Stephen Dawson](https://unsplash.com/photos/turned-on-monitoring-screen-qwtCeJ5cLYs), via Unsplash.
 - **Font:** Space Grotesk, under the included [SIL Open Font License](public/assets/fonts/OFL-LICENSE.txt).
 
-Pantry is a local grocery replacement prototype with requirement checks, explained alternatives and saved shopper choices. Its case study includes local screenshots and a walkthrough request link. The resume and downloadable CV include Pantry alongside JWST Galaxy Recovery, E-commerce Analytics, Evently and Habesha Brokers.
+Pantry is a local grocery replacement prototype with requirement checks, explained alternatives and saved shopper choices. Its case study includes local screenshots and a walkthrough request link. The frontend CV features Evently, Pantry and Habesha Brokers. The analyst CV features E-commerce Analytics and JWST Galaxy Recovery.

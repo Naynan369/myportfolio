@@ -5,6 +5,7 @@ import { useRouter } from 'next/router'
 import Contact from '../components/Contact'
 import { useProjects } from '../lib/TranslationContext'
 import { useMessages } from '../lib/i18n'
+import { resumeFiles } from '../lib/resumeFiles'
 
 const frontendProjectSlugs = ['evently', 'food-delivery', 'habesha-brokers']
 const dataProjectSlugs = ['ecommerce', 'jwst-analysis']
@@ -13,10 +14,11 @@ export default function Resume() {
   const t = useMessages().resume
   const { locale } = useRouter()
   const projects = useProjects()
+  const languages = locale === 'it' ? ['it', 'en'] : ['en', 'it']
   const downloads = [
-    { locale: 'en', href: '/Samuel_Tadesse_CV.pdf', label: t.download },
-    { locale: 'it', href: '/Samuel_Tadesse_CV_IT.pdf', label: t.downloadItalian },
-  ].sort((a, b) => Number(b.locale === locale) - Number(a.locale === locale))
+    { title: t.frontendCv, files: resumeFiles.frontend },
+    { title: t.analystCv, files: resumeFiles.analyst },
+  ]
   const projectGroups = [
     { slugs: frontendProjectSlugs, label: t.frontendProjectsLabel, heading: t.frontendProjects },
     { slugs: dataProjectSlugs, label: t.dataProjectsLabel, heading: t.dataProjects },
@@ -35,7 +37,13 @@ export default function Resume() {
           <div className='resume-header-aside'>
             <p>{t.intro}</p>
             <div className='resume-downloads'>
-              {downloads.map((item, index) => <a key={item.locale} className={`button ${index === 0 ? 'button-light' : 'button-outline-light'}`} href={item.href} hrefLang={item.locale} download>{item.label}</a>)}
+              {downloads.map(({ title, files }) => <div key={title} className='resume-download-group'>
+                <h2>{title}</h2>
+                <div className='resume-download-links'>
+                  {languages.map(lang => <a key={lang} href={files[lang]} hrefLang={lang} download
+                    aria-label={`${title} (${t.pdfLanguages[lang]})`}>{t.pdfLanguages[lang]}</a>)}
+                </div>
+              </div>)}
             </div>
           </div>
         </div>
@@ -51,7 +59,7 @@ export default function Resume() {
               <p className='eyebrow'>{t.educationLabel}</p>
               <h2>{t.education}</h2>
               <div className='resume-education'>
-                <div><div className='resume-education-head'><h3>{t.messina}</h3><span>{t.present}</span></div><p>{t.messinaDegree}</p><p>{t.messinaCourses}</p></div>
+                <div><div className='resume-education-head'><h3>{t.messina}</h3><span>{t.present}</span></div><p>{t.messinaDegree}</p><p>{t.messinaCourses}</p><p>{t.internship}</p></div>
                 <div><div className='resume-education-head'><h3>{t.act}</h3><span>2022 – 2023</span></div><p>{t.actDegree}</p><p>{t.actCourses}</p></div>
               </div>
             </section>
