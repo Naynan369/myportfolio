@@ -47,8 +47,21 @@ test('shows Pantry in the project list and its case study in both languages', as
 
   await page.goto('/it/food-delivery')
   await expect(page.getByRole('heading', { name: 'Pantry', exact: true })).toBeVisible()
-  await expect(page.locator('.detail-lead')).toContainText('IT A grocery replacement app')
+  await expect(page.locator('.detail-lead')).toContainText('IT A historical product catalog')
   await expect(page.getByRole('link', { name: 'IT Request a walkthrough' })).toBeVisible()
+})
+
+test('links the Ecommerce revenue views and exposes report figures', async ({ page }) => {
+  await page.goto('/Ecommerce')
+  const dashboard = page.getByRole('region', { name: 'E-commerce analysis dashboard' })
+  await expect(dashboard.getByText('£19,014,210', { exact: true })).toBeVisible()
+  await dashboard.getByRole('button', { name: '2011-12: £432,719, Partial month' }).click()
+  await expect(dashboard.getByText('£432,719', { exact: true })).toBeVisible()
+  await dashboard.getByRole('button', { name: 'Reset selections' }).click()
+  await dashboard.getByRole('button', { name: 'Lost Customers → Lost Customers: 1,722' }).click()
+  await expect(dashboard.getByText('£676,280', { exact: true })).toBeVisible()
+  await expect(dashboard.getByRole('link', { name: 'Report figures (PDF)' }))
+    .toHaveAttribute('href', '/assets/projects/retail-report-figures.pdf')
 })
 
 test('opens the JWST study, keeps evidence accessible and translates the case study', async ({ page }) => {
