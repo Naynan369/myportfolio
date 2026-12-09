@@ -2,6 +2,7 @@ import { useMessages } from '../lib/i18n'
 import Navbar from '../components/Navbar'
 import { TranslationContext } from '../lib/TranslationContext'
 import '../styles/globals.css'
+import '../styles/retail-dashboard.css'
 
 function AppContent({ Component, pageProps }) {
   const t = useMessages().nav

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="650" viewBox="0 0 1200 650" role="img" aria-label="English RFM comparison chart">
+<style>
+text { font-family: "Space Grotesk", Inter, Arial, sans-serif; fill: #18374a; }
+.title { font-size: 32px; font-weight: 700; }
+.subtitle { font-size: 17px; fill: #4a6374; }
+.heading { font-size: 20px; font-weight: 700; }
+.legend { font-size: 17px; }
+.callout { font-size: 24px; font-weight: 700; }
+.note { font-size: 15px; fill: #4a6374; }
+.source { font-size: 13px; fill: #4a6374; }
+</style>
+<rect width="1200" height="650" fill="#fff" />
+<text x="64" y="70" class="title">What changed when purchases define activity?</text>
+<text x="64" y="104" class="subtitle">Lost Customers under two RFM definitions · Online Retail II</text>
+<text x="64" y="164" class="heading">All invoices · 1,919 Lost Customers</text>
+<rect x="64.0" y="184" width="962.0" height="54" fill="#087e71" />
+<rect x="1026.0" y="184" width="76.0" height="54" fill="#e99539" />
+<rect x="1101.9" y="184" width="34.1" height="54" fill="#7b8b99" />
+<circle cx="71" cy="262" r="7" fill="#087e71" /><text x="87" y="267" class="legend">Stayed Lost: 1,722</text>
+<circle cx="470" cy="262" r="7" fill="#e99539" /><text x="486" y="267" class="legend">Moved to another segment: 136</text>
+<circle cx="880" cy="262" r="7" fill="#7b8b99" /><text x="896" y="267" class="legend">No observed purchase: 61</text>
+<text x="64" y="335" class="heading">Purchase activity · 1,910 Lost Customers</text>
+<rect x="64.0" y="355" width="962.0" height="54" fill="#087e71" />
+<rect x="1026.0" y="355" width="105.0" height="54" fill="#e99539" />
+<circle cx="71" cy="433" r="7" fill="#087e71" /><text x="87" y="438" class="legend">Stayed Lost: 1,722</text>
+<circle cx="470" cy="433" r="7" fill="#e99539" /><text x="486" y="438" class="legend">Moved into Lost: 188</text>
+<rect x="64" y="477" width="1072" height="96" rx="13" fill="#e9f4f1" />
+<text x="84" y="515" class="callout">536 of 5,878 customers with a purchase changed RFM segment (9.12%).</text>
+<text x="84" y="546" class="note">The comparison excludes 61 customers with only returns or adjustments. Scoring boundaries also change.</text>
+<text x="64" y="618" class="source">Source: exported RFM transition matrix · Daqing Chen, UCI Online Retail II · CC BY 4.0</text>
+</svg>

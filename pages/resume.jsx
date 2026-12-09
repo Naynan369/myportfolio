@@ -7,8 +7,8 @@ import { useProjects } from '../lib/TranslationContext'
 import { useMessages } from '../lib/i18n'
 import { resumeFiles } from '../lib/resumeFiles'
 
-const frontendProjectSlugs = ['evently', 'food-delivery', 'habesha-brokers']
-const dataProjectSlugs = ['ecommerce', 'jwst-analysis']
+const frontendProjectSlugs = ['evently', 'habesha-brokers', 'netflix']
+const dataProjectSlugs = ['ecommerce', 'food-delivery', 'jwst-analysis']
 
 export default function Resume() {
   const t = useMessages().resume

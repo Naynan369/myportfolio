@@ -4,6 +4,7 @@ import Link from 'next/link'
 import Contact from './Contact'
 import { useProjects } from '../lib/TranslationContext'
 import { useMessages } from '../lib/i18n'
+import RetailDashboard from './RetailDashboard'
 
 export default function ProjectDetail({ project: sourceProject }) {
   const project = useProjects().find(item => item.slug === sourceProject.slug) || sourceProject
@@ -24,8 +25,8 @@ export default function ProjectDetail({ project: sourceProject }) {
                   key={link.href}
                   className={index === 0 ? 'button button-light' : 'button button-outline-light'}
                   href={link.href}
-                  target={link.href.startsWith('mailto:') ? undefined : '_blank'}
-                  rel='noopener noreferrer'
+                  target={link.href.startsWith('mailto:') || link.href.startsWith('#') ? undefined : '_blank'}
+                  rel={link.href.startsWith('mailto:') || link.href.startsWith('#') ? undefined : 'noopener noreferrer'}
                 >{link.label}</a>
               ))}
             </div>
@@ -48,6 +49,7 @@ export default function ProjectDetail({ project: sourceProject }) {
           <ul>{project.tools.map(tool => <li key={tool}>{tool}</li>)}</ul>
           {project.accessNote && <p className='detail-access-note'>{project.accessNote}</p>}
         </aside></div>
+        {project.slug === 'ecommerce' && <RetailDashboard />}
         <figure className='detail-preview'>
           <div className='detail-image'><Image src={project.image} alt={project.imageAlt} fill style={{ objectFit: 'contain' }} sizes='(max-width: 700px) 94vw, min(92vw, 1216px)' /></div>
           {project.imageCaption && <figcaption className='detail-image-caption'>{project.imageCaption}</figcaption>}
